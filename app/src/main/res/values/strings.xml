@@ -64,6 +64,10 @@
     <string name="ia_boton">Generar playlist</string>
     <string name="ia_tu_playlist">Tu playlist</string>
     <string name="ia_respuesta_ejemplo">Para estudiar tranquilo:\n\n1. Fix You, Coldplay\n2. Gracias a la Vida, Violeta Parra\n3. Tren al Sur, Los Prisioneros</string>
+    <string name="ia_leyendo">Leyendo tus canciones guardadas</string>
+    <string name="ia_pensando">Gemini está armando tu playlist</string>
+    <string name="ia_sin_canciones">Aún no tienes canciones guardadas. Agrega algunas desde Buscar.</string>
+    <string name="ia_error">No se pudo generar: %1$s</string>
 
     <!-- Nueva canción -->
     <string name="buscar_nueva">¿No la encuentras? Agrégala a mano</string>
@@ -79,4 +83,8 @@
 
     <!-- API de iTunes -->
     <string name="itunes_busqueda" translatable="false">https://itunes.apple.com/search?term=%1$s&amp;entity=song&amp;country=CL&amp;limit=20&amp;attribute=%2$s</string>
+
+    <!-- Gemini -->
+    <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="ia_instruccion">Eres un asistente que arma playlists. La persona dice que se siente así: %1$s.\n\nEstas son sus canciones guardadas:\n%2$s\nElige de 3 a 5 canciones, SOLO de esa lista. Escribe únicamente la playlist numerada, sin saludo ni introducción. Para cada canción, una línea con el título y el artista, y debajo una frase corta de por qué calza con su ánimo. Responde en español, con lenguaje respetuoso y sin asteriscos ni otro formato Markdown.</string>
 </resources>

@@ -17,6 +17,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 // Importación de WindowInsetsCompat para obtener el tamaño de las barras del sistema
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 // Actividad que genera recomendaciones musicales según el estado de ánimo
 class IAActivity : AppCompatActivity() {
@@ -65,6 +72,60 @@ class IAActivity : AppCompatActivity() {
         }
 
         // Muestra un mensaje temporal indicando el estado de ánimo buscado
-        txtRespuesta.text = "Buscando canciones para: $animo"
+        txtRespuesta.text = getString(R.string.ia_leyendo)
+        leerCanciones(animo)
+    }
+
+    fun leerCanciones(animo: String)
+    {
+        val txtRespuesta = findViewById<TextView>(R.id.txtRespuestaIA)
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val db = FirebaseFirestore.getInstance()
+
+        db.collection("usuarios").document(uid).collection("canciones")
+            .get()
+            .addOnCompleteListener (this){ entregado->
+                if(entregado.isSuccessful)
+                {
+                    var lista=""
+                    for (documento in entregado.result)
+                    {
+                        val titulo = documento.getString("titulo")?:""
+                        val artista = documento.getString("artista")?:""
+                        val genero = documento.getString("genero")?:""
+                        lista = lista + "- " + titulo + ", " + artista + " (" + genero + ")\n"
+                    }
+                    if(lista.isEmpty())
+                    {
+                        txtRespuesta.text=getString(R.string.ia_sin_canciones)
+                    }else
+                    {
+                        pedirPlaylist(animo, lista)
+                    }
+                }else
+                {
+                    txtRespuesta.text = getString(R.string.ia_error, entregado.exception?.message)
+
+                }
+
+            }
+    }
+
+    fun pedirPlaylist(animo: String, lista: String)
+    {
+        val txtRespuesta =findViewById<TextView>(R.id.txtRespuestaIA)
+        txtRespuesta.text= getString(R.string.ia_pensando)
+        val modelo = Firebase.ai(backend = GenerativeBackend.googleAI())
+            .generativeModel(getString(R.string.ia_modelo))
+        val instruccion = getString(R.string.ia_instruccion, animo, lista)
+        lifecycleScope.launch{
+            try {
+                val respuesta = modelo.generateContent(instruccion)
+                txtRespuesta.text= respuesta.text
+
+            }catch (e: Exception){
+                txtRespuesta.text=getString(R.string.ia_error,e.message)
+            }
+        }
     }
 }

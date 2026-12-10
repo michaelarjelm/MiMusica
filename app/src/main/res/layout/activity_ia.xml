@@ -87,7 +87,7 @@
                 android:id="@+id/txtRespuestaIA"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/ia_respuesta_ejemplo"
+                tools:text="@string/ia_respuesta_ejemplo"
                 android:textSize="16sp" />
 
         </ScrollView>
